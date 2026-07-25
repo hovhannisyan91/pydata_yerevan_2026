@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "index.html#from-python-scripts-to-production-ready-prefect-workflows",
+    "href": "index.html#from-python-scripts-to-production-ready-prefect-workflows",
+    "title": "From Python Scripts to Production-Ready Prefect Workflows",
+    "section": "From Python Scripts to Production-Ready Prefect Workflows",
+    "text": "From Python Scripts to Production-Ready Prefect Workflows\n\nKaren Hovhannisyan PyData Yerevan 2026\n\n\nOpen with one sentence: “This is not a Prefect product tour. It is a practical story about what happens after a useful Python script becomes operationally important.”\nTime: 30 seconds."
+  },
+  {
+    "objectID": "index.html#slides",
+    "href": "index.html#slides",
+    "title": "From Python Scripts to Production-Ready Prefect Workflows",
+    "section": "Slides",
+    "text": "Slides\n./slides/preview.sh\n.tools/quarto/bin/quarto render slides\nRendered files go to the repository-root docs/ directory."
+  },
+  {
+    "objectID": "index.html#cleanup",
+    "href": "index.html#cleanup",
+    "title": "From Python Scripts to Production-Ready Prefect Workflows",
+    "section": "Cleanup",
+    "text": "Cleanup\ndocker compose -f infrastructure/compose.yaml down\ndocker compose -f infrastructure/compose.yaml down -v\nThe -v form deletes the PostgreSQL, log and output volumes."
+  }
+]
