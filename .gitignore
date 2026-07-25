@@ -234,5 +234,4 @@ postgres_data/
 
 # Quarto render output and repository-local CLI
 /docs/
-/slides/gh-pages/
 /.tools/
