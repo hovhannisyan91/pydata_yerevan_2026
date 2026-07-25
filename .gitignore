@@ -3,6 +3,8 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+
+
 # C extensions
 *.so
 
@@ -216,3 +218,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PyData Yerevan demo runtime state
+orchestration/logs/*
+!orchestration/logs/.gitkeep
+input/*
+!input/.gitkeep
+!input/archive/
+input/archive/*
+!input/archive/.gitkeep
+output/*
+!output/.gitkeep
+postgres_data/
+.prefect/
+
+# Quarto render output and repository-local CLI
+/docs/
+/slides/gh-pages/
+/.tools/
