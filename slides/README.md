@@ -11,7 +11,8 @@ workspace keeps the local CLI under `.tools/quarto/`.
 .tools/quarto/bin/quarto render slides
 ```
 
-The project writes the rendered site to `slides/gh-pages/`. Any future Python
+The project writes the rendered site to the repository-root `docs/` directory.
+That directory is ignored on `main`. Any future Python
 packages needed only by executable slide cells belong in
 `requirements_quarto.txt`.
 
