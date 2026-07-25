@@ -1,6 +1,5 @@
 ---
-title: "Beyond Cron"
-subtitle: "From Python Scripts to Production-Ready Prefect Workflows"
+title: "From Python Scripts to Production-Ready Prefect Workflows"
 author: "Karen Hovhannisyan"
 date: "PyData Yerevan 2026"
 format:
@@ -38,7 +37,7 @@ Expected image paths:
 - slides/imgs/dagster.png (optional)
 
 Place this file at slides/index.qmd.
-Rendered output is configured by slides/_quarto.yml to go to slides/gh-pages/.
+Rendered output is configured by slides/_quarto.yml to go to ../docs/.
 -->
 
 <style>
@@ -917,7 +916,7 @@ Thank the audience. Keep the repository visible while taking questions.
 .tools/quarto/bin/quarto render slides
 ```
 
-Rendered files go to `slides/gh-pages/`.
+Rendered files go to the repository-root `docs/` directory.
 
 ## Cleanup
 
