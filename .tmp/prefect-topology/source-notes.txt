@@ -1,0 +1,16 @@
+Communication job: By the end, PyData Yerevan attendees should understand how
+two small Python data flows become observable, deployable Prefect workflows in
+a compact self-hosted topology.
+
+Visual direction: 16:9 white canvas, soft bordered cards, rounded corners,
+teal/blue/purple/orange accents, line icons, generous spacing, and concise text.
+
+Sources:
+- https://docs.prefect.io/v3/concepts/flows
+- https://docs.prefect.io/v3/concepts/tasks
+- https://docs.prefect.io/v3/concepts/deployments
+- https://docs.prefect.io/v3/concepts/work-pools
+- https://docs.prefect.io/v3/concepts/workers
+- https://docs.prefect.io/v3/how-to-guides/workflows/add-logging
+- Repository source under orchestration/, infrastructure/compose.yaml, and prefect.yaml.
+- Lucide icons included with the bundled presentation runtime.

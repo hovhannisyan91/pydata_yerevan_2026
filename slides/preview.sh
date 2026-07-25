@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Expand ~ explicitly (important in non-interactive shells)
-source ~/Envs/quarto/bin/activate
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repository_dir="$(cd "${script_dir}/.." && pwd)"
+quarto_cli="${QUARTO_BIN:-${repository_dir}/.tools/quarto/bin/quarto}"
 
+if [[ ! -x "${quarto_cli}" ]] && command -v quarto >/dev/null 2>&1; then
+  quarto_cli="$(command -v quarto)"
+fi
 
+if [[ ! -x "${quarto_cli}" ]]; then
+  echo "Quarto CLI is not on PATH: https://quarto.org/docs/get-started/" >&2
+  exit 1
+fi
 
-
-quarto preview index.qmd
-
-# ./slides_preview.sh tableau 1
+exec "${quarto_cli}" preview "${script_dir}/index.qmd"

@@ -1,0 +1,381 @@
+{"kind":"slide","id":"sl/gapbky","slide":1,"title":"BEYOND CRON","textShapes":6}
+{"kind":"shape","id":"sh/kral8f2d","slide":1,"bbox":[68,60,1464,780]}
+{"kind":"textbox","id":"sh/jq1kfa1s","slide":1,"textChars":11,"textLines":1}
+{"kind":"textbox","id":"sh/ips365k7","slide":1,"textChars":49,"textLines":2}
+{"kind":"textbox","id":"sh/tg32lkju","slide":1,"textChars":75,"textLines":1}
+{"kind":"shape","id":"sh/sfulcf29","slide":1,"bbox":[1015,165,330,330]}
+{"kind":"textbox","id":"sh/6ts3apkj","slide":1,"textChars":5,"textLines":1}
+{"kind":"shape","id":"sh/hk3mp4j6","slide":1,"bbox":[118,636,1360,0]}
+{"kind":"textbox","id":"sh/gjulgz2l","slide":1,"textChars":18,"textLines":1}
+{"kind":"textbox","id":"sh/2pk7yxwv","slide":1,"textChars":19,"textLines":1}
+{"kind":"image","id":"im/etwbutob","slide":1,"name":"","alt":"workflow icon","bbox":[1110,235,140,140]}
+{"kind":"slide","id":"sl/mbdnw0","slide":2,"title":"02","textShapes":18}
+{"kind":"textbox","id":"sh/wrml0b2h","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/b6dk761w","slide":2,"textChars":42,"textLines":1}
+{"kind":"textbox","id":"sh/a543y1kb","slide":2,"textChars":19,"textLines":1}
+{"kind":"textbox","id":"sh/94v25wjq","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/o3mlwb2l","slide":2,"textChars":12,"textLines":1}
+{"kind":"textbox","id":"sh/n2dk3610","slide":2,"textChars":28,"textLines":1}
+{"kind":"shape","id":"sh/m1k3u1kf","slide":2,"bbox":[198,310,1160,0]}
+{"kind":"textbox","id":"sh/t0fmh0ja","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/sz6l8vip","slide":2,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/u1gfydov","slide":2,"textChars":22,"textLines":1}
+{"kind":"shape","id":"sh/vmpwripg","slide":2,"bbox":[198,422,1160,0]}
+{"kind":"textbox","id":"sh/gnyx0n6l","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/horet876","slide":2,"textChars":8,"textLines":1}
+{"kind":"textbox","id":"sh/6xgvutoj","slide":2,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/7ypwnyp4","slide":2,"bbox":[198,534,1160,0]}
+{"kind":"textbox","id":"sh/8zyxw36p","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/t07ep87a","slide":2,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/qt0f6xo3","slide":2,"textChars":29,"textLines":1}
+{"kind":"shape","id":"sh/ru9wz2p8","slide":2,"bbox":[198,646,1160,0]}
+{"kind":"textbox","id":"sh/3m1kbq1o","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/2ls32l03","slide":2,"textChars":4,"textLines":1}
+{"kind":"textbox","id":"sh/poj2d0ju","slide":2,"textChars":24,"textLines":1}
+{"kind":"slide","id":"sl/70wu27","slide":3,"title":"03","textShapes":10}
+{"kind":"textbox","id":"sh/2t8r6tsf","slide":3,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/pwzq18r6","slide":3,"textChars":37,"textLines":1}
+{"kind":"textbox","id":"sh/ovq983al","slide":3,"textChars":19,"textLines":1}
+{"kind":"textbox","id":"sh/byhs3i9w","slide":3,"textChars":21,"textLines":1}
+{"kind":"shape","id":"sh/qx8radsr","slide":3,"bbox":[92,280,430,370]}
+{"kind":"textbox","id":"sh/czq9cnqh","slide":3,"textChars":21,"textLines":1}
+{"kind":"textbox","id":"sh/z21s7i98","slide":3,"textChars":44,"textLines":1}
+{"kind":"shape","id":"sh/y1sred8n","slide":3,"bbox":[592,280,430,370]}
+{"kind":"textbox","id":"sh/1436dova","slide":3,"textChars":18,"textLines":1}
+{"kind":"textbox","id":"sh/u1cn2twz","slide":3,"textChars":45,"textLines":1}
+{"kind":"shape","id":"sh/f2lobydk","slide":3,"bbox":[1092,280,430,370]}
+{"kind":"textbox","id":"sh/p8n6h8vm","slide":3,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/25cn6twv","slide":3,"textChars":50,"textLines":1}
+{"kind":"image","id":"im/wbyxormd","slide":3,"name":"","alt":"network icon","bbox":[257,335,100,100]}
+{"kind":"image","id":"im/7e9o3uxc","slide":3,"name":"","alt":"clock-3 icon","bbox":[757,335,100,100]}
+{"kind":"image","id":"im/fi9o7ux8","slide":3,"name":"","alt":"refresh-cw icon","bbox":[1257,335,100,100]}
+{"kind":"slide","id":"sl/53x5v5","slide":4,"title":"04","textShapes":11}
+{"kind":"textbox","id":"sh/4nml8jeh","slide":4,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/3mdkfexw","slide":4,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/il436twb","slide":4,"textChars":87,"textLines":1}
+{"kind":"textbox","id":"sh/dcfml8fy","slide":4,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/sb6lc3ed","slide":4,"bbox":[90,300,440,360]}
+{"kind":"textbox","id":"sh/q9o3atwn","slide":4,"textChars":12,"textLines":1}
+{"kind":"shape","id":"sh/1gzmp8va","slide":4,"bbox":[128,440,364,0]}
+{"kind":"textbox","id":"sh/0f6lg3ep","slide":4,"textChars":62,"textLines":1}
+{"kind":"shape","id":"sh/a9sryhoj","slide":4,"bbox":[595,300,440,360]}
+{"kind":"textbox","id":"sh/wva9076p","slide":4,"textChars":14,"textLines":1}
+{"kind":"shape","id":"sh/xwjatc7a","slide":4,"bbox":[633,440,364,0]}
+{"kind":"textbox","id":"sh/yxsr2hov","slide":4,"textChars":59,"textLines":1}
+{"kind":"shape","id":"sh/jy1svm5g","slide":4,"bbox":[1100,300,440,360]}
+{"kind":"textbox","id":"sh/l03axwn6","slide":4,"textChars":16,"textLines":1}
+{"kind":"shape","id":"sh/e18rqxob","slide":4,"bbox":[1138,440,364,0]}
+{"kind":"textbox","id":"sh/f2h8j2pw","slide":4,"textChars":56,"textLines":1}
+{"kind":"textbox","id":"sh/36dory5o","slide":4,"textChars":81,"textLines":1}
+{"kind":"image","id":"im/qpwfydsz","slide":4,"name":"","alt":"code-2 icon","bbox":[128,338,78,78]}
+{"kind":"image","id":"im/onal43ad","slide":4,"name":"","alt":"activity icon","bbox":[633,338,78,78]}
+{"kind":"image","id":"im/bq14zyto","slide":4,"name":"","alt":"rocket icon","bbox":[1138,338,78,78]}
+{"kind":"slide","id":"sl/2fbv5q","slide":5,"title":"05","textShapes":28}
+{"kind":"textbox","id":"sh/87q9cret","slide":5,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/76h83mx8","slide":5,"textChars":46,"textLines":1}
+{"kind":"textbox","id":"sh/658rahwn","slide":5,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/l4zq1cf2","slide":5,"bbox":[233,365,30,28]}
+{"kind":"shape","id":"sh/kjq987eh","slide":5,"bbox":[455,365,30,28]}
+{"kind":"shape","id":"sh/jih8z2xw","slide":5,"bbox":[677,365,30,28]}
+{"kind":"shape","id":"sh/yh8r6xwb","slide":5,"bbox":[899,365,30,28]}
+{"kind":"shape","id":"sh/xgzqxsf6","slide":5,"bbox":[1121,365,30,28]}
+{"kind":"shape","id":"sh/cf6p47el","slide":5,"bbox":[1343,365,30,28]}
+{"kind":"shape","id":"sh/etk3mt43","slide":5,"bbox":[42,248,184,286]}
+{"kind":"textbox","id":"sh/fut4fy58","slide":5,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/0v2lo3mt","slide":5,"textChars":8,"textLines":1}
+{"kind":"shape","id":"sh/qp03i94r","slide":5,"bbox":[64,400,140,0]}
+{"kind":"textbox","id":"sh/rq9kbe5c","slide":5,"textChars":14,"textLines":1}
+{"kind":"shape","id":"sh/srilkjmx","slide":5,"bbox":[264,248,184,286]}
+{"kind":"textbox","id":"sh/dsbmdoni","slide":5,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/i103e9ov","slide":5,"textChars":4,"textLines":1}
+{"kind":"shape","id":"sh/7650fals","slide":5,"bbox":[286,400,140,0]}
+{"kind":"textbox","id":"sh/65wjm5kn","slide":5,"textChars":14,"textLines":1}
+{"kind":"shape","id":"sh/t8nih03y","slide":5,"bbox":[486,248,184,286]}
+{"kind":"textbox","id":"sh/87e1of2d","slide":5,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/vup0jal4","slide":5,"textChars":4,"textLines":1}
+{"kind":"shape","id":"sh/hw7ilk3a","slide":5,"bbox":[508,400,140,0]}
+{"kind":"textbox","id":"sh/gvy1sf2p","slide":5,"textChars":17,"textLines":1}
+{"kind":"shape","id":"sh/byl07ql0","slide":5,"bbox":[708,248,184,286]}
+{"kind":"textbox","id":"sh/axczel4f","slide":5,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/03ax8r2x","slide":5,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/eh8f6hk7","slide":5,"bbox":[730,400,140,0]}
+{"kind":"textbox","id":"sh/fi1gfm1s","slide":5,"textChars":15,"textLines":1}
+{"kind":"shape","id":"sh/sfqx4721","slide":5,"bbox":[930,248,184,286]}
+{"kind":"textbox","id":"sh/dgzedcjm","slide":5,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/qd8f2xkv","slide":5,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/cbuxgbi5","slide":5,"bbox":[952,400,140,0]}
+{"kind":"textbox","id":"sh/xc3ypgjq","slide":5,"textChars":14,"textLines":1}
+{"kind":"shape","id":"sh/94bml4v6","slide":5,"bbox":[1152,248,184,286]}
+{"kind":"textbox","id":"sh/832lszel","slide":5,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/72t4jud0","slide":5,"textChars":8,"textLines":1}
+{"kind":"shape","id":"sh/h8vmpov2","slide":5,"bbox":[1174,400,140,0]}
+{"kind":"textbox","id":"sh/w7mlwjeh","slide":5,"textChars":13,"textLines":1}
+{"kind":"shape","id":"sh/v6d4nedw","slide":5,"bbox":[1374,248,184,286]}
+{"kind":"textbox","id":"sh/u543u9wr","slide":5,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/5cvmtove","slide":5,"textChars":7,"textLines":1}
+{"kind":"shape","id":"sh/2hgjulcb","slide":5,"bbox":[1396,400,140,0]}
+{"kind":"textbox","id":"sh/3ip0nqtg","slide":5,"textChars":15,"textLines":1}
+{"kind":"shape","id":"sh/ojy1wvu1","slide":5,"bbox":[144,620,1312,120]}
+{"kind":"textbox","id":"sh/qlgjy5c7","slide":5,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/cni10vud","slide":5,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/y90j25cj","slide":5,"textChars":5,"textLines":1}
+{"kind":"textbox","id":"sh/vet0ja9w","slide":5,"textChars":10,"textLines":1}
+{"kind":"image","id":"im/ulkjydcb","slide":5,"name":"","alt":"code-2 icon","bbox":[106,326,56,56]}
+{"kind":"image","id":"im/cfml87up","slide":5,"name":"","alt":"list-checks icon","bbox":[328,326,56,56]}
+{"kind":"image","id":"im/lonm10ji","slide":5,"name":"","alt":"workflow icon","bbox":[550,326,56,56]}
+{"kind":"image","id":"im/2x0fit8n","slide":5,"name":"","alt":"rocket icon","bbox":[772,326,56,56]}
+{"kind":"image","id":"im/gvixgjqh","slide":5,"name":"","alt":"cog icon","bbox":[994,326,56,56]}
+{"kind":"image","id":"im/90b2pc3a","slide":5,"name":"","alt":"play-circle icon","bbox":[1216,326,56,56]}
+{"kind":"image","id":"im/b69kfilc","slide":5,"name":"","alt":"chart-no-axes-combined icon","bbox":[1438,326,56,56]}
+{"kind":"image","id":"im/6xonqlo3","slide":5,"name":"","alt":"database icon","bbox":[220,648,52,52]}
+{"kind":"image","id":"im/kvm5ob6d","slide":5,"name":"","alt":"file-text icon","bbox":[546,648,52,52]}
+{"kind":"image","id":"im/it4nmlo7","slide":5,"name":"","alt":"bell icon","bbox":[872,648,52,52]}
+{"kind":"image","id":"im/w7m5kb61","slide":5,"name":"","alt":"monitor-dot icon","bbox":[1198,648,52,52]}
+{"kind":"slide","id":"sl/sjsorb","slide":6,"title":"06","textShapes":16}
+{"kind":"textbox","id":"sh/jq9gnid8","slide":6,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/4r2hwnut","slide":6,"textChars":41,"textLines":1}
+{"kind":"textbox","id":"sh/5sbypsve","slide":6,"textChars":91,"textLines":1}
+{"kind":"textbox","id":"sh/u10fqdcr","slide":6,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/v29gjidc","slide":6,"bbox":[274,380,58,34]}
+{"kind":"shape","id":"sh/w3ixs3ux","slide":6,"bbox":[694,380,58,34]}
+{"kind":"shape","id":"sh/horyl8vi","slide":6,"bbox":[1085,380,58,34]}
+{"kind":"shape","id":"sh/exkz2xcv","slide":6,"bbox":[42,276,235,260]}
+{"kind":"textbox","id":"sh/zihgb214","slide":6,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/yh8zixkj","slide":6,"textChars":9,"textLines":1}
+{"kind":"shape","id":"sh/lkzydcju","slide":6,"bbox":[334,238,750,348]}
+{"kind":"textbox","id":"sh/kjqhk729","slide":6,"textChars":15,"textLines":1}
+{"kind":"shape","id":"sh/7mh0fm10","slide":6,"bbox":[372,338,196,170]}
+{"kind":"textbox","id":"sh/98jihcj6","slide":6,"textChars":8,"textLines":1}
+{"kind":"shape","id":"sh/87qhor2l","slide":6,"bbox":[602,338,196,170]}
+{"kind":"textbox","id":"sh/u9szqhkr","slide":6,"textChars":9,"textLines":1}
+{"kind":"shape","id":"sh/q5cjil4z","slide":6,"bbox":[832,338,196,170]}
+{"kind":"textbox","id":"sh/s7e1kvmp","slide":6,"textChars":14,"textLines":1}
+{"kind":"shape","id":"sh/d8n2d03a","slide":6,"bbox":[1146,276,402,260]}
+{"kind":"textbox","id":"sh/32lk7ql8","slide":6,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/43u1gbmt","slide":6,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/54329g3e","slide":6,"textChars":16,"textLines":1}
+{"kind":"shape","id":"sh/2xw3q5k7","slide":6,"bbox":[441,604,28,42]}
+{"kind":"shape","id":"sh/ny5kjalc","slide":6,"bbox":[821,604,28,42]}
+{"kind":"shape","id":"sh/x4be58rq","slide":6,"bbox":[1201,604,28,42]}
+{"kind":"shape","id":"sh/w3idw3al","slide":6,"bbox":[300,654,310,108]}
+{"kind":"textbox","id":"sh/ah0vutsf","slide":6,"textChars":17,"textLines":1}
+{"kind":"shape","id":"sh/9gre1oru","slide":6,"bbox":[680,654,310,108]}
+{"kind":"textbox","id":"sh/ne9wze9o","slide":6,"textChars":7,"textLines":1}
+{"kind":"shape","id":"sh/md0vqts3","slide":6,"bbox":[1060,654,310,108]}
+{"kind":"textbox","id":"sh/8bmx4nqd","slide":6,"textChars":13,"textLines":1}
+{"kind":"image","id":"im/ix8jq1cv","slide":6,"name":"","alt":"laptop icon","bbox":[112,318,94,94]}
+{"kind":"image","id":"im/5svq5sre","slide":6,"name":"","alt":"monitor-dot icon","bbox":[438,364,64,64]}
+{"kind":"image","id":"im/svmp07q5","slide":6,"name":"","alt":"layers-3 icon","bbox":[668,364,64,64]}
+{"kind":"image","id":"im/0bipk7i9","slide":6,"name":"","alt":"cog icon","bbox":[898,364,64,64]}
+{"kind":"image","id":"im/pgbqhczq","slide":6,"name":"","alt":"database icon","bbox":[1190,320,88,88]}
+{"kind":"image","id":"im/gre5ojy5","slide":6,"name":"","alt":"folder-input icon","bbox":[330,681,50,50]}
+{"kind":"image","id":"im/3up4jyhg","slide":6,"name":"","alt":"folder-output icon","bbox":[710,681,50,50]}
+{"kind":"image","id":"im/yxc3e9gr","slide":6,"name":"","alt":"bell icon","bbox":[1090,681,50,50]}
+{"kind":"slide","id":"sl/tovhd9","slide":7,"title":"07","textShapes":16}
+{"kind":"textbox","id":"sh/65wvqtov","slide":7,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/t8nelo76","slide":7,"textChars":38,"textLines":1}
+{"kind":"textbox","id":"sh/87exsj6l","slide":7,"textChars":87,"textLines":1}
+{"kind":"textbox","id":"sh/va5wnypc","slide":7,"textChars":19,"textLines":1}
+{"kind":"textbox","id":"sh/u9wfutor","slide":7,"textChars":24,"textLines":1}
+{"kind":"textbox","id":"sh/hc7ep87i","slide":7,"textChars":23,"textLines":1}
+{"kind":"shape","id":"sh/gbyxw36x","slide":7,"bbox":[334,364,40,26]}
+{"kind":"shape","id":"sh/3ypwryp8","slide":7,"bbox":[638,364,40,26]}
+{"kind":"shape","id":"sh/idgfydo3","slide":7,"bbox":[942,364,40,26]}
+{"kind":"shape","id":"sh/ojyt47yd","slide":7,"bbox":[1246,364,40,26]}
+{"kind":"shape","id":"sh/9k7adsfy","slide":7,"bbox":[78,292,248,170]}
+{"kind":"textbox","id":"sh/nipsb2xs","slide":7,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/w7yt87y9","slide":7,"bbox":[382,292,248,170]}
+{"kind":"textbox","id":"sh/a5gb6xg3","slide":7,"textChars":15,"textLines":1}
+{"kind":"shape","id":"sh/b6psf2xo","slide":7,"bbox":[686,292,248,170]}
+{"kind":"textbox","id":"sh/lcrulcfq","slide":7,"textChars":16,"textLines":1}
+{"kind":"shape","id":"sh/tsnapc7a","slide":7,"bbox":[990,292,248,170]}
+{"kind":"textbox","id":"sh/7q5sn2p4","slide":7,"textChars":15,"textLines":1}
+{"kind":"shape","id":"sh/65wbuhoj","slide":7,"bbox":[1294,292,248,170]}
+{"kind":"textbox","id":"sh/gvyt0r6l","slide":7,"textChars":11,"textLines":1}
+{"kind":"shape","id":"sh/fu5srmp0","slide":7,"bbox":[456,682,49,26]}
+{"kind":"shape","id":"sh/utwbyhof","slide":7,"bbox":[801,682,49,26]}
+{"kind":"shape","id":"sh/x03ahs72","slide":7,"bbox":[1146,682,49,26]}
+{"kind":"shape","id":"sh/wzu9onqh","slide":7,"bbox":[168,610,280,170]}
+{"kind":"textbox","id":"sh/n618ry5k","slide":7,"textChars":10,"textLines":1}
+{"kind":"shape","id":"sh/87ap03m5","slide":7,"bbox":[513,610,280,170]}
+{"kind":"textbox","id":"sh/a9s72d4b","slide":7,"textChars":11,"textLines":1}
+{"kind":"shape","id":"sh/va18vi5w","slide":7,"bbox":[858,610,280,170]}
+{"kind":"textbox","id":"sh/xw3qx8n2","slide":7,"textChars":9,"textLines":1}
+{"kind":"shape","id":"sh/qd87q9o7","slide":7,"bbox":[1203,610,280,170]}
+{"kind":"textbox","id":"sh/7ipw76t4","slide":7,"textChars":7,"textLines":1}
+{"kind":"shape","id":"sh/6xgfy1cj","slide":7,"bbox":[1270,516,250,82]}
+{"kind":"textbox","id":"sh/tk7e9gba","slide":7,"textChars":32,"textLines":2}
+{"kind":"image","id":"im/x0bil87e","slide":7,"name":"","alt":"folder-input icon","bbox":[172,322,60,60]}
+{"kind":"image","id":"im/y1kzud8z","slide":7,"name":"","alt":"files icon","bbox":[476,322,60,60]}
+{"kind":"image","id":"im/z69gbepg","slide":7,"name":"","alt":"badge-check icon","bbox":[780,322,60,60]}
+{"kind":"image","id":"im/3mxkjm9o","slide":7,"name":"","alt":"database icon","bbox":[1084,322,60,60]}
+{"kind":"image","id":"im/uxojmhs7","slide":7,"name":"","alt":"archive icon","bbox":[1388,322,60,60]}
+{"kind":"image","id":"im/po36x0by","slide":7,"name":"","alt":"database icon","bbox":[278,640,60,60]}
+{"kind":"image","id":"im/2lsnm5cn","slide":7,"name":"","alt":"table-2 icon","bbox":[623,640,60,60]}
+{"kind":"image","id":"im/fi14rqtw","slide":7,"name":"","alt":"file-spreadsheet icon","bbox":[968,640,60,60]}
+{"kind":"image","id":"im/svq5gvul","slide":7,"name":"","alt":"folder-output icon","bbox":[1313,640,60,60]}
+{"kind":"slide","id":"sl/suzxbh","slide":8,"title":"08","textShapes":18}
+{"kind":"textbox","id":"sh/ex8nu14n","slide":8,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/10z65w3e","slide":8,"textChars":54,"textLines":1}
+{"kind":"textbox","id":"sh/gzq5wbmt","slide":8,"textChars":71,"textLines":1}
+{"kind":"textbox","id":"sh/rux4zmlc","slide":8,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/6tonqh4r","slide":8,"bbox":[574,393,32,46]}
+{"kind":"shape","id":"sh/twz61w32","slide":8,"bbox":[609,513,32,46]}
+{"kind":"shape","id":"sh/sv65srmx","slide":8,"bbox":[644,633,32,46]}
+{"kind":"shape","id":"sh/bq1obqlg","slide":8,"bbox":[230,300,720,96]}
+{"kind":"textbox","id":"sh/qpsn2l4v","slide":8,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/0vmlwzyl","slide":8,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/1wv2p4f6","slide":8,"textChars":15,"textLines":1}
+{"kind":"shape","id":"sh/et43upgv","slide":8,"bbox":[300,420,650,96]}
+{"kind":"textbox","id":"sh/fudknux0","slide":8,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/sr2lszyp","slide":8,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/tsb2l4fa","slide":8,"textChars":20,"textLines":1}
+{"kind":"shape","id":"sh/6pk3qpgj","slide":8,"bbox":[370,540,580,96]}
+{"kind":"textbox","id":"sh/rqtkjux4","slide":8,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/4n2lofyd","slide":8,"textChars":4,"textLines":1}
+{"kind":"textbox","id":"sh/5ob2hkfy","slide":8,"textChars":30,"textLines":1}
+{"kind":"shape","id":"sh/l8ja5cnq","slide":8,"bbox":[440,660,510,96]}
+{"kind":"textbox","id":"sh/k7a9c7m5","slide":8,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/z61s3m5k","slide":8,"textChars":15,"textLines":1}
+{"kind":"textbox","id":"sh/y5srah4z","slide":8,"textChars":26,"textLines":1}
+{"kind":"shape","id":"sh/xkja1cne","slide":8,"bbox":[1050,334,390,330]}
+{"kind":"textbox","id":"sh/bihsz25o","slide":8,"textChars":12,"textLines":1}
+{"kind":"textbox","id":"sh/ah8r6x43","slide":8,"textChars":48,"textLines":2}
+{"kind":"image","id":"im/7ap8zu58","slide":8,"name":"","alt":"shield-check icon","bbox":[1180,375,100,100]}
+{"kind":"slide","id":"sl/ghsmrt","slide":9,"title":"09","textShapes":25}
+{"kind":"textbox","id":"sh/d8fm9cve","slide":9,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/q5o3yxwn","slide":9,"textChars":46,"textLines":1}
+{"kind":"textbox","id":"sh/r6x472d8","slide":9,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/0v6547e5","slide":9,"bbox":[233,405,30,28]}
+{"kind":"shape","id":"sh/1wzmdcva","slide":9,"bbox":[455,405,30,28]}
+{"kind":"shape","id":"sh/e9on2xwz","slide":9,"bbox":[677,405,30,28]}
+{"kind":"shape","id":"sh/fux4b2dk","slide":9,"bbox":[899,405,30,28]}
+{"kind":"shape","id":"sh/gzmlsnel","slide":9,"bbox":[1121,405,30,28]}
+{"kind":"shape","id":"sh/h0vm1sf6","slide":9,"bbox":[1343,405,30,28]}
+{"kind":"shape","id":"sh/5gr29obq","slide":9,"bbox":[42,275,184,310]}
+{"kind":"textbox","id":"sh/4filgja5","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/jupk7ytk","slide":9,"textChars":4,"textLines":1}
+{"kind":"shape","id":"sh/tkrmd8bm","slide":9,"bbox":[64,427,140,0]}
+{"kind":"textbox","id":"sh/sjilk3ah","slide":9,"textChars":23,"textLines":2}
+{"kind":"shape","id":"sh/ri9kbytw","slide":9,"bbox":[264,275,184,310]}
+{"kind":"textbox","id":"sh/6h03itsb","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/1obmh8by","slide":9,"textChars":4,"textLines":1}
+{"kind":"shape","id":"sh/03ux0bml","slide":9,"bbox":[286,427,140,0]}
+{"kind":"textbox","id":"sh/l43e9gn6","slide":9,"textChars":18,"textLines":2}
+{"kind":"shape","id":"sh/y1svy14v","slide":9,"bbox":[486,275,184,310]}
+{"kind":"textbox","id":"sh/z21w765g","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/87ux4vmx","slide":9,"textChars":10,"textLines":1}
+{"kind":"shape","id":"sh/m5cf2l4r","slide":9,"bbox":[508,427,140,0]}
+{"kind":"textbox","id":"sh/n6lwbq5c","slide":9,"textChars":27,"textLines":2}
+{"kind":"shape","id":"sh/obqdsrmt","slide":9,"bbox":[708,275,184,310]}
+{"kind":"textbox","id":"sh/pcje1wny","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/rqp07upg","slide":9,"textChars":9,"textLines":1}
+{"kind":"shape","id":"sh/ts7i94nm","slide":9,"bbox":[730,427,140,0]}
+{"kind":"textbox","id":"sh/sryh0z61","slide":9,"textChars":24,"textLines":2}
+{"kind":"shape","id":"sh/jm5g3upk","slide":9,"bbox":[930,275,184,310]}
+{"kind":"textbox","id":"sh/i1wzupoz","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/5o7y547q","slide":9,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/vy5gzapo","slide":9,"bbox":[952,427,140,0]}
+{"kind":"textbox","id":"sh/uxwzq5o3","slide":9,"textChars":21,"textLines":2}
+{"kind":"shape","id":"sh/a5g3adkn","slide":9,"bbox":[1152,275,184,310]}
+{"kind":"textbox","id":"sh/b6pk3il8","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/c7ylcn2t","slide":9,"textChars":8,"textLines":1}
+{"kind":"shape","id":"sh/21g36tkb","slide":9,"bbox":[1174,427,140,0]}
+{"kind":"textbox","id":"sh/n2pkzylw","slide":9,"textChars":23,"textLines":2}
+{"kind":"shape","id":"sh/o3yl832h","slide":9,"bbox":[1374,275,184,310]}
+{"kind":"textbox","id":"sh/p4721832","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/edw32tkf","slide":9,"textChars":10,"textLines":1}
+{"kind":"shape","id":"sh/hsv61wni","slide":9,"bbox":[1396,427,140,0]}
+{"kind":"textbox","id":"sh/wr258rmx","slide":9,"textChars":19,"textLines":2}
+{"kind":"textbox","id":"sh/vqtozm5c","slide":9,"textChars":72,"textLines":1}
+{"kind":"image","id":"im/xwve1wbe","slide":9,"name":"","alt":"list-checks icon","bbox":[106,353,56,56]}
+{"kind":"image","id":"im/7mxw76tg","slide":9,"name":"","alt":"workflow icon","bbox":[328,353,56,56]}
+{"kind":"image","id":"im/6xgje9o7","slide":9,"name":"","alt":"rocket icon","bbox":[550,353,56,56]}
+{"kind":"image","id":"im/dsrih832","slide":9,"name":"","alt":"layers-3 icon","bbox":[772,353,56,56]}
+{"kind":"image","id":"im/3mp0bel0","slide":9,"name":"","alt":"cog icon","bbox":[994,353,56,56]}
+{"kind":"image","id":"im/i1cf65kv","slide":9,"name":"","alt":"play-circle icon","bbox":[1216,353,56,56]}
+{"kind":"image","id":"im/8vax0v2t","slide":9,"name":"","alt":"chart-no-axes-combined icon","bbox":[1438,353,56,56]}
+{"kind":"slide","id":"sl/xbir29","slide":10,"title":"10","textShapes":23}
+{"kind":"textbox","id":"sh/29onmdkj","slide":10,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/pwz6h83a","slide":10,"textChars":40,"textLines":1}
+{"kind":"textbox","id":"sh/4v65o32p","slide":10,"textChars":64,"textLines":1}
+{"kind":"textbox","id":"sh/f6xobyl8","slide":10,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/u5onitkn","slide":10,"bbox":[750,442,100,40]}
+{"kind":"shape","id":"sh/h8f6d83e","slide":10,"bbox":[110,260,620,420]}
+{"kind":"textbox","id":"sh/z2hon21c","slide":10,"textChars":8,"textLines":1}
+{"kind":"textbox","id":"sh/e187uxkr","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/czu9or29","slide":10,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/d03axwju","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/qxsrmhkj","slide":10,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/ry1svm14","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/4ba9kr2d","slide":10,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/pwjatwjy","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/29srihk7","slide":10,"textChars":17,"textLines":1}
+{"kind":"shape","id":"sh/3a1srm1s","slide":10,"bbox":[870,260,620,420]}
+{"kind":"textbox","id":"sh/h8jqpcjm","slide":10,"textChars":7,"textLines":1}
+{"kind":"textbox","id":"sh/xsryx47e","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/wrih4zqt","slide":10,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/bq9gvep8","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/apgf298n","slide":10,"textChars":8,"textLines":1}
+{"kind":"textbox","id":"sh/9o7yt47i","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/onyx0zqx","slide":10,"textChars":11,"textLines":1}
+{"kind":"textbox","id":"sh/nmpgru9c","slide":10,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/mlgfyp8r","slide":10,"textChars":14,"textLines":1}
+{"kind":"textbox","id":"sh/tkby5o7m","slide":10,"textChars":75,"textLines":1}
+{"kind":"image","id":"im/t8jad8fa","slide":10,"name":"","alt":"database icon","bbox":[158,306,100,100]}
+{"kind":"image","id":"im/zmpkvydk","slide":10,"name":"","alt":"workflow icon","bbox":[918,306,100,100]}
+{"kind":"slide","id":"sl/xxojkl","slide":11,"title":"11","textShapes":10}
+{"kind":"textbox","id":"sh/wfapozm9","slide":11,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/veh8fulo","slide":11,"textChars":45,"textLines":1}
+{"kind":"textbox","id":"sh/ad87mp43","slide":11,"textChars":82,"textLines":1}
+{"kind":"textbox","id":"sh/9czqdk3i","slide":11,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/8bqpkfmx","slide":11,"bbox":[490,418,105,38]}
+{"kind":"shape","id":"sh/nah8balc","slide":11,"bbox":[1005,418,105,38]}
+{"kind":"shape","id":"sh/m987ip47","slide":11,"bbox":[88,298,400,280]}
+{"kind":"textbox","id":"sh/076pgfm1","slide":11,"textChars":12,"textLines":1}
+{"kind":"shape","id":"sh/eh8v2ls3","slide":11,"bbox":[598,278,405,320]}
+{"kind":"textbox","id":"sh/0jqd4bat","slide":11,"textChars":17,"textLines":1}
+{"kind":"textbox","id":"sh/1kzudgre","slide":11,"textChars":31,"textLines":1}
+{"kind":"shape","id":"sh/qdovy1sr","slide":11,"bbox":[1115,255,385,132]}
+{"kind":"textbox","id":"sh/sfqd0bax","slide":11,"textChars":10,"textLines":1}
+{"kind":"shape","id":"sh/dgzu9gri","slide":11,"bbox":[1115,438,385,132]}
+{"kind":"textbox","id":"sh/3qxc3m9g","slide":11,"textChars":15,"textLines":1}
+{"kind":"shape","id":"sh/7utsbip8","slide":11,"bbox":[1115,621,385,132]}
+{"kind":"textbox","id":"sh/9wvads7y","slide":11,"textChars":10,"textLines":1}
+{"kind":"image","id":"im/obedsve5","slide":11,"name":"","alt":"workflow icon","bbox":[228,338,110,110]}
+{"kind":"image","id":"im/8z6dc3mt","slide":11,"name":"","alt":"message-square-text icon","bbox":[742,322,110,110]}
+{"kind":"image","id":"im/kb6d8jmx","slide":11,"name":"","alt":"monitor-dot icon","bbox":[1145,289,64,64]}
+{"kind":"image","id":"im/x8vex4n6","slide":11,"name":"","alt":"file-text icon","bbox":[1145,472,64,64]}
+{"kind":"image","id":"im/pczedov2","slide":11,"name":"","alt":"circle-alert icon","bbox":[1145,655,64,64]}
+{"kind":"slide","id":"sl/vj82s7","slide":12,"title":"12","textShapes":12}
+{"kind":"textbox","id":"sh/qts3ydcb","slide":12,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/dw3mtsv2","slide":12,"textChars":52,"textLines":1}
+{"kind":"textbox","id":"sh/svul0nuh","slide":12,"textChars":78,"textLines":1}
+{"kind":"textbox","id":"sh/fyl4vids","slide":12,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/exc32dcn","slide":12,"bbox":[430,416,100,38]}
+{"kind":"shape","id":"sh/103mxsvy","slide":12,"bbox":[1015,416,100,38]}
+{"kind":"shape","id":"sh/0zul4nud","slide":12,"bbox":[90,320,340,230]}
+{"kind":"textbox","id":"sh/2lc36xcj","slide":12,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/0j6xcb6l","slide":12,"bbox":[535,280,475,310]}
+{"kind":"textbox","id":"sh/yhofa1ov","slide":12,"textChars":14,"textLines":1}
+{"kind":"textbox","id":"sh/zixwj6pg","slide":12,"textChars":63,"textLines":2}
+{"kind":"shape","id":"sh/87qxgb6x","slide":12,"bbox":[1120,260,390,190]}
+{"kind":"textbox","id":"sh/ml8felor","slide":12,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/nmhwnqpc","slide":12,"textChars":13,"textLines":1}
+{"kind":"shape","id":"sh/wbqxkv6t","slide":12,"bbox":[1120,500,390,190]}
+{"kind":"textbox","id":"sh/5sfex0fi","slide":12,"textChars":6,"textLines":1}
+{"kind":"textbox","id":"sh/476x4vyx","slide":12,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/j6dwvqxs","slide":12,"textChars":81,"textLines":1}
+{"kind":"image","id":"im/axory5wz","slide":12,"name":"","alt":"activity icon","bbox":[207,352,105,105]}
+{"kind":"image","id":"im/q5o3mh07","slide":12,"name":"","alt":"message-square-code icon","bbox":[700,315,110,110]}
+{"kind":"image","id":"im/e9o3qh0j","slide":12,"name":"","alt":"circle-check-big icon","bbox":[1158,314,80,80]}
+{"kind":"image","id":"im/ud43ex0z","slide":12,"name":"","alt":"circle-x icon","bbox":[1158,554,80,80]}
+{"kind":"slide","id":"sl/t26xhw","slide":13,"title":"13","textShapes":20}
+{"kind":"textbox","id":"sh/xwva1kzy","slide":13,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/at4bqp0n","slide":13,"textChars":34,"textLines":1}
+{"kind":"textbox","id":"sh/budszuh8","slide":13,"textChars":49,"textLines":1}
+{"kind":"textbox","id":"sh/or2tofih","slide":13,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/psvaxkz2","slide":13,"bbox":[316,425,64,32]}
+{"kind":"shape","id":"sh/2pkbm50b","slide":13,"bbox":[616,425,64,32]}
+{"kind":"shape","id":"sh/nqtsvahw","slide":13,"bbox":[916,425,64,32]}
+{"kind":"notice","message":"Truncated: omitted 86 lines. Increase maxChars or narrow target."}

@@ -1,24 +1,10 @@
 project:
-  type: default
-  output-dir: ../docs
-  render:
-    - index.qmd
+  type: website
+  output-dir: gh-pages
 
-format:
-  revealjs:
-    theme:
-      - default
-
-    slide-number: true
-    controls: true
-    progress: true
-    transition: fade
-    center: false
-    width: 1600
-    height: 900
-    code-copy: true
-    chalkboard: true
-    history: false
+website:
+  title: "Data Vision"
+  favicon: imgs/pydata.png
 
 execute:
   enabled: false

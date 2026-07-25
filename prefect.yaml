@@ -1,0 +1,42 @@
+name: file-pipelines
+prefect-version: 3.8.0
+
+build: null
+push: null
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: /app
+
+definitions:
+  work_pool: &process_pool
+    name: pydata-process-pool
+    work_queue_name: default
+
+deployments:
+  - name: file-to-database
+    version: "2026"
+    description: Load all CSV or JSON files from input into PostgreSQL and archive them
+    tags: [etl, input, database]
+    entrypoint: orchestration/flows/file_to_database.py:file_to_database_flow
+    parameters:
+      input_dir: input
+      schema_name: landing
+      table_name: sales_file
+      environment: development
+      write_mode: replace
+      send_notification: true
+    work_pool: *process_pool
+
+  - name: database-to-csv
+    version: "2026"
+    description: Export a PostgreSQL table to a CSV file in the output directory
+    tags: [database, export, csv]
+    entrypoint: orchestration/flows/database_to_csv.py:database_to_csv_flow
+    parameters:
+      schema_name: landing
+      table_name: sales_file
+      output_dir: output
+      output_filename: sales_file_export.csv
+      environment: development
+      send_notification: true
+    work_pool: *process_pool

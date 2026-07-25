@@ -3,437 +3,983 @@ title: "Beyond Cron"
 subtitle: "From Python Scripts to Production-Ready Prefect Workflows"
 author: "Karen Hovhannisyan"
 date: "PyData Yerevan 2026"
+format:
+  revealjs:
+    theme: white
+    slide-number: true
+    controls: true
+    progress: true
+    transition: fade
+    center: false
+    width: 1600
+    height: 900
+    margin: 0.06
+    code-copy: true
+    chalkboard: true
+    preview-links: auto
+    incremental: false
+    hash: true
+    history: true
+    navigation-mode: linear
+execute:
+  echo: true
+  warning: false
+  error: false
 ---
 
-# Beyond Cron
+<!--
+Expected image paths:
+- slides/imgs/github.png or slides/imgs/qr_github.png
+- slides/imgs/qr_linkedin.png
+- slides/imgs/ardshin.png
+- slides/imgs/aua.png
+- slides/imgs/prefect.png
+- slides/imgs/airflow.png
+- slides/imgs/dagster.png (optional)
 
-## From Python Scripts to Production-Ready Prefect Workflows
+Place this file at slides/index.qmd.
+Rendered output is configured by slides/_quarto.yml to go to slides/gh-pages/.
+-->
 
-Karen Hovhannisyan · PyData Yerevan 2026
+<style>
+:root {
+  --navy: #0c1727;
+  --panel: #3d5069;
+  --panel-2: #283b52;
+  --accent: #29b6f6;
+  --accent-2: #7dd3fc;
+  --muted: #b8c4d3;
+  --good: #72d572;
+  --warn: #ffcc66;
+  --bad: #ff7676;
+}
 
-![](imgs/viva.png){fig-alt="Viva logo" width="180"}
-![](imgs/ardshin.png){fig-alt="Ardshinbank logo" width="110"}
-![](imgs/aua.png){fig-alt="American University of Armenia logo" width="70"}
+.reveal {
+  font-family: Inter, "Aptos", "Helvetica Neue", Arial, sans-serif;
+  color: #000307;
+}
 
-::: {.notes}
-Welcome everyone. The goal is not to sell a framework; it is to show a practical
-path from a useful script to something we can operate confidently. About 45 seconds.
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.reveal h1 {
+  font-size: 2.25em;
+}
+
+.reveal h2 {
+  font-size: 1.55em;
+  margin-bottom: 0.45em;
+}
+
+.reveal h3 {
+  color: var(--accent-2);
+}
+
+.reveal p,
+.reveal li {
+  line-height: 1.25;
+}
+
+.reveal code {
+  font-size: 0.85em;
+}
+
+.reveal pre code {
+  max-height: 560px;
+}
+
+.small { font-size: 0.72em; }
+.tiny { font-size: 0.58em; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+.bad { color: var(--bad); }
+.center { text-align: center; }
+.right { text-align: right; }
+
+.qr-top-right {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  width: 155px;
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.logo-top-right {
+  position: absolute;
+  top: 16px;
+  right: 26px;
+  width: 150px;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+.big-statement {
+  font-size: 1.35em;
+  line-height: 1.2;
+  max-width: 1100px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.25em 0.65em;
+  margin: 0.14em;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.card-grid.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+  background: var(--panel-2);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 22px;
+  min-height: 145px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.card strong {
+  color: var(--accent-2);
+}
+
+.industry-title {
+  background: var(--panel);
+  border-radius: 16px;
+  text-align: center;
+  padding: 18px;
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 28px 0 38px;
+}
+
+.industry-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.industry {
+  background: var(--panel);
+  border-radius: 15px;
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.92em;
+}
+
+.logo-row {
+  display: flex;
+  gap: 56px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.logo-row img {
+  max-width: 250px;
+  max-height: 110px;
+  object-fit: contain;
+  background: rgba(255,255,255,0.94);
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+
+.pipeline {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 1.05em;
+  line-height: 1.26;
+  background: rgba(255,255,255,0.04);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  padding: 18px 28px;
+  width: 72%;
+  margin: 10px auto;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.problem {
+  background: rgba(255,118,118,0.09);
+  border: 1px solid rgba(255,118,118,0.33);
+  border-radius: 13px;
+  padding: 18px;
+  text-align: center;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.requirement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 42px;
+}
+
+.requirement {
+  background: rgba(114,213,114,0.08);
+  border: 1px solid rgba(114,213,114,0.32);
+  border-radius: 14px;
+  padding: 23px;
+  font-size: 1.03em;
+}
+
+.requirement::before {
+  content: "✓ ";
+  color: var(--good);
+  font-weight: 800;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.vocab {
+  background: var(--panel-2);
+  border-radius: 14px;
+  padding: 21px;
+  border-top: 4px solid var(--accent);
+}
+
+.code-caption {
+  color: var(--muted);
+  font-size: 0.68em;
+  margin-top: -8px;
+}
+
+.callout-strong {
+  background: rgba(41,182,246,0.10);
+  border: 1px solid rgba(41,182,246,0.35);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+
+.checklist {
+  columns: 2;
+  column-gap: 70px;
+  font-size: 0.95em;
+}
+
+.checklist p {
+  break-inside: avoid;
+  margin: 0 0 0.5em;
+}
+
+.checklist p::before {
+  content: "✓ ";
+  color: var(--good);
+  font-weight: 800;
+}
+
+.architecture-note {
+  font-size: 0.67em;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.reveal table {
+  font-size: 0.68em;
+}
+
+.reveal table th {
+  color: var(--accent-2);
+}
+</style>
+
+# Beyond Cron {.center}
+
+## From Python Scripts to Production-Ready Prefect Workflows {.center}
+
+<div class="center" style="margin-top: 90px; font-size: 1.05em;">
+<strong>Karen Hovhannisyan</strong><br>
+<span class="muted">PyData Yerevan 2026</span>
+</div>
+
+::: notes
+Open with one sentence: "This is not a Prefect product tour. It is a practical story about what happens after a useful Python script becomes operationally important."
+
+Time: 30 seconds.
 :::
 
-## Quick room check
+# Agenda
 
-Who…
+<img class="qr-top-right" src="imgs/github.png" alt="GitHub repository QR code">
 
-- schedules Python scripts?
-- uses cron?
-- uses Airflow?
-- uses Prefect?
-- has debugged a failed job with incomplete logs?
+<div class="card-grid">
+<div class="card"><strong>1. The problem</strong><br><span class="muted">Why script + cron becomes fragile</span></div>
+<div class="card"><strong>2. The mental model</strong><br><span class="muted">Flows, tasks, deployments and workers</span></div>
+<div class="card"><strong>3. Production concerns</strong><br><span class="muted">Configuration, logging and retries</span></div>
+<div class="card"><strong>4. Self-hosted topology</strong><br><span class="muted">Docker, PostgreSQL and Slack</span></div>
+<div class="card"><strong>5. Demo</strong><br><span class="muted">Trigger, fail, retry, observe</span></div>
+<div class="card"><strong>6. Checklist</strong><br><span class="muted">What to take back to your team</span></div>
+</div>
 
-::: {.notes}
-Raise hands and keep this energetic. The final question is the shared pain that
-motivates the talk. About 45 seconds.
+::: notes
+Mention the repository QR code immediately. Tell tfhe audience that the slides and runnable project are in the repository.
+
+Time: 45 seconds.
 :::
 
-## The common journey
+# A little about my journey
 
-<div class="journey">script.py
-   ↓
-cron
-   ↓
-more scripts
-   ↓
-manual retries
-   ↓
-configuration drift
-   ↓
-<span class="accent">operational pain</span></div>
+<img class="qr-top-right" src="imgs/qr_linkedin.png" alt="LinkedIn QR code">
 
-::: {.notes}
-Cron is not bad. The problem is that successful scripts attract responsibilities
-that cron alone does not model. About 60 seconds.
+<div class="industry-title">Industries</div>
+
+<div class="industry-row">
+<div class="industry">Nuclear Engineering</div>
+<div class="industry">Clinical / Healthcare Analytics</div>
+<div class="industry">Telecom</div>
+<div class="industry fragment">Banking</div>
+<div class="industry">Education</div>
+</div>
+
+<div class="logo-row fragment">
+<img src="imgs/ardshin.png" alt="Ardshinbank logo">
+<img src="imgs/aua.png" alt="American University of Armenia logo">
+</div>
+
+::: notes
+Keep this personal but short. Explain that the same operational problem appeared across industries: valuable analytical logic begins as a script and later becomes business-critical.
+
+Pause before revealing Banking and the two logos.
+
+Time: 1 minute.
 :::
 
-## “Production-ready” is a behavior
+# What do we mean by orchestration?
 
-> Reproducible · Observable · Recoverable · Configurable
->
-> Idempotent · Deployable · Maintainable
+<img class="logo-top-right" src="imgs/prefect.png" alt="Prefect logo">
 
-::: {.notes}
-These are outcomes. We can add them incrementally without building a large
-enterprise framework. About 60 seconds.
+<div class="big-statement">
+Orchestration coordinates <span class="accent">when</span>, <span class="accent">where</span>, and <span class="accent">how</span> data workflows run — and what happens when they do not.
+</div>
+
+<div class="card-grid" style="margin-top: 55px;">
+<div class="card"><strong>Airflow</strong><br><span class="muted">Mature DAG-centric ecosystem</span></div>
+<div class="card"><strong>Dagster</strong><br><span class="muted">Asset-oriented orchestration</span></div>
+<div class="card"><strong>Prefect</strong><br><span class="muted">Python-native flows and runtime flexibility</span></div>
+</div>
+
+::: notes
+Audience engagement:
+
+1. Raise your hand if you have used any orchestration tool.
+2. Keep your hand raised if you have used Airflow.
+3. Who has used Dagster?
+4. Who has used Prefect?
+5. Who still has at least one important cron job?
+
+Do not debate tools yet. Establish that orchestration is a category, not a single product.
+
+Time: 1.5 minutes.
 :::
 
-## Orchestration is more than scheduling
+# We have all seen this
 
-| Scheduling asks | Orchestration also answers |
-|---|---|
-| When should it run? | What state is it in? |
-| How often? | What depends on what? |
-| Which command? | Can it retry safely? |
-|  | With which parameters? |
-|  | How do we rerun and observe it? |
+<div class="pipeline">
+script.py<br>
+&nbsp;&nbsp;↓<br>
+cron<br>
+&nbsp;&nbsp;↓<br>
+more scripts<br>
+&nbsp;&nbsp;↓<br>
+copy / paste<br>
+&nbsp;&nbsp;↓<br>
+.env<br>
+&nbsp;&nbsp;↓<br>
+cron2<br>
+&nbsp;&nbsp;↓<br>
+bash<br>
+&nbsp;&nbsp;↓<br>
+<strong>nobody knows anymore</strong>
+</div>
 
-::: {.notes}
-Emphasize state and recovery. A scheduler starts work; an orchestrator helps us
-understand and control its lifecycle. About 75 seconds.
+::: notes
+This should feel familiar and slightly humorous. Avoid insulting cron: say cron is excellent for simple scheduling, but it does not become a workflow platform just because more scripts are attached to it.
+
+Time: 1 minute.
 :::
 
-## Prefect vocabulary
 
-**Code:** flow · task · subflow
+# The real problem
 
-**Runtime:** flow run · state · retry
+<div class="problem-grid">
+<div class="problem fragment">No retries</div>
+<div class="problem fragment">No monitoring</div>
+<div class="problem fragment">No scheduling visibility</div>
+<div class="problem fragment">No configuration management</div>
+<div class="problem fragment">Painful reruns</div>
+<div class="problem fragment">No execution history</div>
+<div class="problem fragment">No alerts</div>
+<div class="problem fragment"><strong>Works on my machine</strong></div>
+</div>
 
-**Deployment:** deployment · work pool · worker
+::: notes
+Replace "no lineage" with "no execution history" in the spoken explanation unless the workflow truly implements lineage. Prefect improves observability and run history, but it is not automatically a complete data lineage platform.
 
-**Operations:** block · automation
-
-::: {.notes}
-A flow is the workflow, a task is a visible unit, and a deployment is the
-server-side recipe. The worker polls a work pool and runs scheduled work.
-About 75 seconds.
+Time: 1 minute.
 :::
 
-## Step 1 — Plain Python
+# Before Prefect: define production-ready
 
-```python
-def main():
-    rows = extract()
-    clean_rows = transform(rows)
-    return load(clean_rows)
+<div class="requirement-grid">
+<div class="requirement">Reproducible</div>
+<div class="requirement">Observable</div>
+<div class="requirement">Configurable</div>
+<div class="requirement">Recoverable</div>
+<div class="requirement">Deployable</div>
+<div class="requirement">Maintainable</div>
+</div>
 
-if __name__ == "__main__":
-    main()
-```
+<div class="callout-strong fragment" style="margin-top: 44px; text-align: center; font-size: 1.1em;">
+Only after defining these requirements does the tool choice become meaningful.
+</div>
 
-<span class="muted">Keep this. It is still the business logic.</span>
+::: notes
+This is the central engineering slide. Explain each word with one sentence. Then say: "Prefect is one practical way to implement these requirements."
 
-::: {.notes}
-We start with code anyone can run and test. Prefect should add operational
-behavior, not replace ordinary Python. About 60 seconds.
+Time: 1.25 minutes.
 :::
 
-## Step 2 — Add one decorator
+# What is Prefect?
 
-```python
+<div class="big-statement">
+Prefect is a Python workflow orchestration platform that turns ordinary Python functions into observable, retryable and deployable workflows.
+</div>
+
+<div class="card-grid" style="margin-top: 55px;">
+<div class="card"><strong>Python first</strong><br><span class="muted">Write functions, not a separate workflow language</span></div>
+<div class="card"><strong>Runtime states</strong><br><span class="muted">Track scheduled, running, failed, retried and completed runs</span></div>
+<div class="card"><strong>Deployment model</strong><br><span class="muted">Separate workflow code from when and where it runs</span></div>
+</div>
+
+::: notes
+Keep this neutral. Avoid saying that Prefect solves every production problem. It gives orchestration primitives; your engineering choices still determine whether the workflow is idempotent, secure, and maintainable.
+
+Time: 1 minute.
+:::
+
+# Prefect vocabulary
+
+<div class="vocab-grid">
+<div class="vocab"><strong>Task</strong><br><span class="muted">A retryable, observable unit of work</span></div>
+<div class="vocab"><strong>Flow</strong><br><span class="muted">The orchestration boundary</span></div>
+<div class="vocab"><strong>Subflow</strong><br><span class="muted">A flow called by another flow</span></div>
+<div class="vocab"><strong>Deployment</strong><br><span class="muted">A runnable configuration of a flow</span></div>
+<div class="vocab"><strong>Work pool</strong><br><span class="muted">Describes execution infrastructure</span></div>
+<div class="vocab"><strong>Worker</strong><br><span class="muted">Polls for work and starts flow runs</span></div>
+</div>
+
+::: notes
+Use current terminology: worker, not agent. Mention that task and flow names should describe business meaning, while deployments add operational context such as development or production.
+
+Time: 1.5 minutes.
+:::
+
+# From functions to a flow
+
+```{.python code-line-numbers="1-12"}
 from prefect import flow
 
+
+def extract() -> list[dict]:
+    return [{"order_id": 1, "amount": 1200}]
+
+
+def transform(rows: list[dict]) -> list[dict]:
+    return [{**row, "amount_with_tax": row["amount"] * 1.2} for row in rows]
+
+
 @flow(name="sales-etl")
-def main():
+def sales_etl_flow() -> None:
     rows = extract()
     clean_rows = transform(rows)
-    return load(clean_rows)
+    print(clean_rows)
 ```
 
-Flow runs now have identity, state, timing, and logs.
+<div class="code-caption">The business functions are still ordinary Python.</div>
 
-::: {.notes}
-This is the smallest useful step. Run it locally; Prefect records the run and
-gives it lifecycle state. About 60 seconds.
+::: notes
+Explain that wrapping code in a flow gives a run boundary and visibility, but individual functions are not yet independently retryable or observable as tasks.
+
+Time: 1 minute.
 :::
 
-## Step 3 — Make dependencies visible
+# Tasks add orchestration semantics
 
-```python
+```{.python code-line-numbers="1-14"}
+from prefect import flow, task
+
+
+@task(retries=2, retry_delay_seconds=5)
+def extract() -> list[dict]:
+    return [{"order_id": 1, "amount": 1200}]
+
+
 @task
-def extract(): ...
+def transform(rows: list[dict]) -> list[dict]:
+    return [{**row, "amount_with_tax": row["amount"] * 1.2} for row in rows]
 
-@task
-def transform(rows): ...
 
-@task
-def load(rows): ...
-
-@flow
-def sales_etl():
-    load(transform(extract()))
+@flow(name="sales-etl")
+def sales_etl_flow() -> None:
+    rows = extract()
+    transform(rows)
 ```
 
-::: {.notes}
-Do not turn every helper into a task. Use tasks where independent state,
-retries, caching, concurrency, or observability are valuable. About 75 seconds.
+<div class="card-grid" style="margin-top: 24px;">
+<div class="card"><strong>States</strong><br><span class="muted">Each task run has a visible lifecycle</span></div>
+<div class="card"><strong>Retries</strong><br><span class="muted">Transient failures can recover automatically</span></div>
+<div class="card"><strong>Dependencies</strong><br><span class="muted">The execution graph is inferred from the code</span></div>
+</div>
+
+::: notes
+Stress that retries are only safe when operations are idempotent. A retry on a non-idempotent database insert can duplicate data.
+
+Time: 1.25 minutes.
 :::
 
-## Retry the right things
+# Flow → deployment → execution
 
-```python
-@task(retries=1, retry_delay_seconds=1)
-def extract_sales(simulate_failure: bool):
-    if simulate_failure and task_run.run_count == 1:
-        raise ConnectionError("deterministic demo failure")
-    return source.read()
+```mermaid
+flowchart LR
+    A[Python functions] --> B[Prefect tasks]
+    B --> C[Prefect flow]
+    C --> D[Deployment]
+    D --> E[Work pool]
+    E --> F[Worker]
+    F --> G[Flow run]
 ```
 
-**Retry-safe:** reads, upserts, idempotent writes  
-**Dangerous:** blind inserts, external side effects
+<div class="architecture-note">
+Code defines the workflow. Deployment configuration defines how it is operated.
+</div>
 
-::: {.notes}
-The demo fails exactly once—not randomly—then succeeds. A retry policy without
-idempotency can turn one failure into duplicate data. About 90 seconds.
+::: notes
+Walk left to right. Explain that a deployment is not another copy of the code; it is an operational configuration: parameters, schedule, tags, work pool, and entry point.
+
+Time: 1 minute.
 :::
 
-## Logs for two audiences
+# Deployment as configuration
 
-<div class="topology">Loguru
-├── console
-├── application.log
-└── errors.log
+```{.yaml code-line-numbers="1-18"}
+deployments:
+  - name: development
+    entrypoint: orchestration/flows/sales_etl.py:sales_etl_flow
+    work_pool:
+      name: pydata-process-pool
+    parameters:
+      environment: development
+      row_limit: 500
+      simulate_failure: false
+      send_notification: false
+    tags: [pydata, sales, development]
 
-Prefect run logger
-└── Prefect UI</div>
+  - name: production
+    entrypoint: orchestration/flows/sales_etl.py:sales_etl_flow
+    work_pool:
+      name: pydata-process-pool
+    parameters:
+      environment: production
+      send_notification: true
+```
 
-`LOG_LEVEL=DEBUG` locally · `LOG_LEVEL=INFO` in production
+<div class="callout-strong" style="margin-top: 24px;">
+One flow, multiple operational configurations.
+</div>
 
-::: {.notes}
-Local files help during development and container diagnosis. Prefect logs put
-important events beside run state. Secrets never enter either path. About 60 seconds.
+::: notes
+Explain the naming convention: flow = what it does, deployment = operational context. In the UI this becomes sales-etl/development and sales-etl/production.
+
+Time: 1 minute.
 :::
 
-## Configuration has precedence
+# Configuration without code changes
 
-<div class="journey">base.yaml
-   ↓
-environment.yaml
-   ↓
-environment variables
-   ↓
-<span class="accent">runtime flow parameters</span></div>
+```text
+base.yaml
+    ↓
+development.yaml / staging.yaml / production.yaml
+    ↓
+.env
+    ↓
+flow parameters
+```
 
-Typed and validated by Pydantic.
+<div class="card-grid" style="margin-top: 40px;">
+<div class="card"><strong>YAML</strong><br><span class="muted">Non-secret application behavior</span></div>
+<div class="card"><strong>.env</strong><br><span class="muted">Machine-specific values and local secrets</span></div>
+<div class="card"><strong>Parameters</strong><br><span class="muted">Values chosen for a specific run</span></div>
+</div>
 
-::: {.notes}
-YAML stores safe defaults; the environment supplies credentials; runtime
-parameters handle the specific run. Higher layers override lower layers.
-About 75 seconds.
+::: notes
+Explain precedence clearly: later sources override earlier sources. Secrets do not belong in committed YAML. Mention Pydantic validation and SecretStr without going into implementation detail.
+
+Time: 1 minute.
 :::
 
-## Naming is a tiny reliability feature
+# Consistent naming pays off
 
-```python
+```{.python code-line-numbers="1-12"}
 name = Naming("Customer Export")
 
-name.flow()          # customer-export
-name.task("extract") # customer_export_extract
-name.output("csv")   # customer_export_20260725_143500.csv
+name.flow()
+# customer-export
+
+name.deployment("production")
+# production
+
+name.task("extract")
+# customer_export_extract
+
+name.output("csv")
+# customer_export_20260725_143500.csv
 ```
 
-One vocabulary across code, UI, SQL, Docker, and files.
+<div class="callout-strong" style="margin-top: 28px;">
+One convention layer prevents duplicated string manipulation across flows, tasks, logs, SQL files and outputs.
+</div>
 
-::: {.notes}
-Naming avoids tiny inconsistencies that make systems hard to search. The class
-normalizes user input and rejects unsafe identifiers. About 60 seconds.
+::: notes
+Keep this slide brief. The message is not that every project needs a naming framework. The message is that shared conventions become valuable when dozens of pipelines are maintained by several developers.
+
+Time: 45 seconds.
 :::
 
-## A small retail star schema
+# The demo data model
+
+```mermaid
+flowchart TB
+    D[dim_date] --> F[fact_sales]
+    C[dim_customer] --> F
+    P[dim_product] --> F
+    H[dim_channel] --> F
+```
+
+<div class="callout-strong" style="margin-top: 22px;">
+<strong>Grain:</strong> one product line in one customer order, on one date, through one sales channel.
+</div>
+
+<div class="card-grid four" style="margin-top: 24px;">
+<div class="card"><strong>Date</strong><br><span class="muted">Calendar attributes</span></div>
+<div class="card"><strong>Customer</strong><br><span class="muted">Includes a small SCD2 example</span></div>
+<div class="card"><strong>Product</strong><br><span class="muted">Category, cost and price</span></div>
+<div class="card"><strong>Channel</strong><br><span class="muted">Web, app, store, partner, call</span></div>
+</div>
+
+::: notes
+Do not spend time teaching dimensional modeling. Explain only why this model is useful for the demo: multiple dependent loads, surrogate-key resolution, validation, idempotent fact loading, and analytical queries.
+
+Time: 1 minute.
+:::
+
+# Self-hosted demo topology
+
+```mermaid
+flowchart LR
+    DEV[Developer laptop] --> GIT[Python project]
+    GIT --> DEP[Prefect deployment]
+    DEP --> API[Prefect API + UI]
+    API --> WP[Work pool]
+    WP --> WORKER[Prefect worker]
+    WORKER --> RUN[ETL flow run]
+
+    CFG[YAML + .env] --> RUN
+    RUN --> PG[(PostgreSQL warehouse)]
+    RUN --> LOGS[(Loguru files)]
+    RUN -. optional webhook .-> SLACK[Slack #prefect]
+    API --> MON[Run monitoring]
+```
+
+<div class="architecture-note">
+Slack is optional, disabled by default, and notification failures do not fail the ETL.
+</div>
+
+::: notes
+This is the improved version of the draft topology. Clarify that the Prefect server contains API and UI, while the worker starts the flow run. PostgreSQL holds the demo warehouse; Prefect metadata should remain conceptually separate even if the same local PostgreSQL service hosts both databases.
+
+Time: 1.5 minutes.
+:::
+
+# Docker Compose environment
+
+<div class="card-grid four">
+<div class="card"><strong>postgres</strong><br><span class="muted">Prefect metadata + demo warehouse in separate databases</span></div>
+<div class="card"><strong>prefect-server</strong><br><span class="muted">API and UI on port 4200</span></div>
+<div class="card"><strong>prefect-worker</strong><br><span class="muted">Polls the process work pool</span></div>
+<div class="card"><strong>demo</strong><br><span class="muted">Project runtime, ETL code and commands</span></div>
+</div>
+
+```{.bash code-line-numbers="false"}
+docker compose -f infrastructure/compose.yaml up --build -d
+```
+
+<div class="callout-strong" style="margin-top: 28px;">
+The whole environment should start with one command and be disposable after the talk.
+</div>
+
+::: notes
+Mention named volumes, health checks, service dependencies and persistence. Do not dive into every Compose property.
+
+Time: 1 minute.
+:::
+
+# Deploy broadly, run precisely
+
+<div class="code-caption"><strong>Register every definition in prefect.yaml</strong></div>
+
+```{.bash code-line-numbers="false"}
+prefect deploy --all --no-prompt
+```
+
+<div class="code-caption"><strong>Register only one definition</strong></div>
+
+```{.bash code-line-numbers="false"}
+prefect deploy --name file-to-database --no-prompt
+```
+
+<div class="code-caption"><strong>Trigger one deployed flow</strong></div>
+
+```{.bash code-line-numbers="false"}
+prefect deployment run input-file-etl/file-to-database --watch
+```
+
+<div class="callout-strong" style="margin-top: 20px;">
+Deploy registers configuration. Run creates an execution. The worker performs it.
+</div>
+
+::: notes
+Keep the distinction explicit:
+
+- `prefect deploy --all` creates or updates both definitions in `prefect.yaml`.
+- `prefect deploy --name database-to-csv` is the equivalent single-definition example for the export flow.
+- `prefect deployment run database-to-csv/database-to-csv --watch` triggers that deployed flow.
+- `--watch` is optional; it keeps the CLI attached until the run reaches a terminal state.
+
+Time: 1 minute.
+:::
+
+# Logging: local files + Prefect UI
 
 ```text
-              dim_date
-                  |
-dim_customer — fact_sales — dim_product
-                  |
-             dim_channel
+Loguru
+├── console
+├── orchestration/logs/application.log
+└── orchestration/logs/errors.log
+
+Prefect run logger
+└── flow and task events in the UI
 ```
 
-**Grain:** one product line in one customer order, on one date,
-through one sales channel.
+```dotenv
+LOG_LEVEL=DEBUG
+LOG_ROTATION=10 MB
+LOG_RETENTION=14 days
+```
 
-::: {.notes}
-State the grain before discussing columns. Customers demonstrate SCD Type 2;
-facts use a unique order and line key for idempotency. About 90 seconds.
+<div class="callout-strong" style="margin-top: 22px;">
+Important run messages are mirrored to Prefect; detailed application logs remain available locally.
+</div>
+
+::: notes
+Show the practical distinction: Prefect UI is for run observability; Loguru files are useful for detailed application and operational troubleshooting. Keep the implementation intentionally simple.
+
+Time: 1 minute.
 :::
 
-## Self-hosted execution path
+# Prefect vs Airflow
 
-<div class="topology">Developer → Git repository → Deployment
-                              ↓
-                      Prefect API / UI
-                              ↓
-                     Work pool → Worker
-                              ↓
-              PostgreSQL · Logs · Slack</div>
-
-::: {.notes}
-The deployment describes what and where to run. The process worker polls the
-pool, launches the flow, and reports states to the API. About 75 seconds.
-:::
-
-## Four Docker services
-
-| Service | Responsibility |
-|---|---|
-| `postgres` | metadata DB + warehouse DB |
-| `prefect-server` | API and UI |
-| `prefect-worker` | polls the process pool |
-| `demo` | optional direct local run |
-
-Named volumes persist PostgreSQL, logs, and outputs.
-
-::: {.notes}
-One PostgreSQL server is enough for a demo, but metadata and business data stay
-in separate databases. Health checks enforce startup order. About 75 seconds.
-:::
-
-## Prefect and Airflow: different trade-offs
-
-![](imgs/airflow.png){fig-alt="Apache Airflow logo" width="70"}
-
-| | Prefect | Airflow |
+| Dimension | Prefect | Airflow |
 |---|---|---|
-| Authoring feel | Python-first, dynamic | Explicit DAG ecosystem |
-| Local iteration | Lightweight | More platform-shaped |
-| Ecosystem | Growing | Very mature |
-| Scheduling | Deployments/work pools | Scheduler/executors |
-| Best fit | Python teams, flexible runtime | Standardized, large DAG estates |
+| Authoring model | Python-native flow code | DAG-oriented framework |
+| Local development | Generally lightweight | Often needs more platform setup |
+| Ecosystem maturity | Growing | Very mature |
+| Dynamic runtime behavior | Natural Python patterns | Supported through Airflow abstractions |
+| Typical fit | Python-heavy teams seeking flexibility | Established centralized scheduling platforms |
 
-Neither is universally better.
+<div class="tiny muted" style="margin-top: 18px;">
+The correct choice depends on team skills, existing platform investment, governance, workload scale and operational constraints.
+</div>
 
-::: {.notes}
-Keep this balanced. Tool choice depends on existing skills, scale, governance,
-ecosystem integrations, and operating model. About 75 seconds.
+::: notes
+Keep this balanced. Say explicitly: "I am not arguing that Prefect is universally better. I am showing why it fits this project's constraints."
+
+Time: 1 minute.
 :::
 
-## Benchmark the trade-off honestly
+# Live demo
 
-- Plain Python vs Prefect flow → **orchestration has overhead**
-- Manual retry vs Prefect retry → **visibility and state**
-- Sequential vs submitted tasks → **overlap I/O waits**
+<div class="pipeline" style="width: 82%;">
+1. Open Prefect UI<br>
+2. Trigger <strong>sales-etl/development</strong><br>
+3. Enable a deterministic first-attempt failure<br>
+4. Observe the retry<br>
+5. Inspect task states and logs<br>
+6. Query PostgreSQL<br>
+7. Show the Slack message — or the no-network fallback
+</div>
 
-<span class="muted">Thread concurrency is not guaranteed CPU parallelism.</span>
+::: notes
+Target 4–5 minutes.
 
-::: {.notes}
-For tiny functions, Prefect should be slower. We pay for state, logging, and
-control. Concurrency only helps when independent work can overlap. About 60 seconds.
+Before presenting, start the Docker stack and verify the worker is online. Keep a terminal open with worker logs and a database client or prepared SQL query.
+
+Recommended parameter set:
+- environment=development
+- row_limit=500
+- simulate_failure=true
+- send_notification=false unless Slack connectivity was tested
+
+Time: 4–5 minutes.
 :::
 
-## Live demo — six moves
+# Production checklist
 
-1. Open Prefect UI
-2. Trigger `sales-etl/development`
-3. Observe the deterministic retry
-4. Inspect run and file logs
-5. Query PostgreSQL
-6. Check Slack (when configured)
+<div class="checklist">
+<p>Clear workflow purpose and data grain</p>
+<p>Configuration outside the code</p>
+<p>Secrets outside source control</p>
+<p>Consistent naming</p>
+<p>Idempotent database writes</p>
+<p>Retries only for retry-safe operations</p>
+<p>Validation before and after loading</p>
+<p>Structured application logging</p>
+<p>Flow and task observability</p>
+<p>Version-controlled deployments</p>
+<p>Health checks and persistent volumes</p>
+<p>Tested failure and rerun procedures</p>
+</div>
 
-::: {.notes}
-Use the development deployment with 500 rows. Keep a recorded screenshot or
-terminal fallback if venue networking or Docker causes trouble. About 4 minutes.
+::: notes
+This is the takeaway slide. Tell attendees they can use this checklist even if they choose Airflow, Dagster, or another orchestrator.
+
+Time: 1 minute.
 :::
 
-## Take this checklist home
+# Q&A {.center}
 
-:::: {.columns}
-::: {.column width="62%"}
-✓ Configuration outside code  
-✓ Naming conventions  
-✓ Retries only where safe  
-✓ Idempotent loading  
-✓ Logging and validation  
-✓ Deployments and monitoring
+<img class="qr-top-right" src="imgs/github.png" alt="GitHub repository QR code">
 
-**Start with one script. Add the behavior you need.**
+<div class="center" style="margin-top: 80px;">
+<img src="imgs/qr_linkedin.png" alt="LinkedIn QR code" style="width: 210px; background: white; padding: 9px; border-radius: 10px;">
+</div>
+
+<div class="center" style="margin-top: 42px; font-size: 1.05em;">
+<strong>Repository</strong> · Slides · Demo · Source code
+</div>
+
+::: notes
+Thank the audience. Keep the repository visible while taking questions.
 :::
 
-::: {.column width="38%"}
-![](imgs/github.png){fig-alt="GitHub QR code" width="170"}
-![](imgs/qr_linkedin.png){fig-alt="LinkedIn QR code" width="170"}
+# Backup: commands
 
-<span class="muted small">GitHub · LinkedIn</span>
-:::
-::::
-
-::: {.notes}
-Close on incrementalism. Invite questions. The repository is the extended
-example and contains setup instructions. About 60 seconds, total target 25 minutes.
-:::
-
-# Backup {.section}
-
-## Repository map {#repository-map}
-
-```text
-orchestration/  Python package, examples, SQL, tests
-config/         environment-safe YAML
-infrastructure/ Dockerfiles and Compose
-benchmarks/     three focused experiments
-slides/         this Quarto deck
-docs/           rendered GitHub Pages output
-```
-
-::: {.notes}
-Backup slide: use when asked how the example is organized.
-:::
-
-## Full schema {#full-schema}
-
-```text
-warehouse.dim_date       warehouse.dim_customer (SCD2)
-warehouse.dim_product    warehouse.dim_channel
-               \           |           /
-                 warehouse.fact_sales
-
-audit.etl_run
-warehouse.vw_sales_analysis
-warehouse.mv_monthly_sales
-```
-
-::: {.notes}
-Backup slide: mention audit fields and the reporting materialized view.
-:::
-
-## Compose startup {#compose-backup}
+## Slides
 
 ```bash
-docker compose -f infrastructure/compose.yaml up --build -d
-docker compose -f infrastructure/compose.yaml ps
-docker compose -f infrastructure/compose.yaml logs -f prefect-worker
+./slides/preview.sh
+.tools/quarto/bin/quarto render slides
 ```
 
-::: {.notes}
-Backup slide: the demo profile is intentionally on demand.
-:::
+Rendered files go to `slides/gh-pages/`.
 
-## Deployment configuration {#deployment-backup}
+## Cleanup
 
-```yaml
-- name: development
-  entrypoint: orchestration/flows/sales_etl.py:sales_etl_flow
-  parameters:
-    environment: development
-    row_limit: 500
-  work_pool:
-    name: pydata-process-pool
+```bash
+docker compose -f infrastructure/compose.yaml down
+docker compose -f infrastructure/compose.yaml down -v
 ```
 
-::: {.notes}
-Backup slide: `prefect deploy --all` registers both configurations.
-:::
+The `-v` form deletes the PostgreSQL, log and output volumes.
 
-## Customer SCD2 {#scd2-backup}
+# Backup: security notes
+
+- Secrets belong only in `.env`, container secrets, or a secret manager.
+- Passwords and webhook URLs are Pydantic `SecretStr` values and are never logged.
+- Slack is disabled by default, and notification failures never fail the ETL.
+- The self-hosted demo server has no authentication; do not expose it directly to the public internet.
+
+# Backup: example repository structure
 
 ```text
-find current business key
-  ├─ unchanged → do nothing
-  └─ changed
-       ├─ close current row (valid_to, is_current=false)
-       └─ insert new current version
+pydata_yerevan_2026/
+├── orchestration/
+│   ├── conventions/
+│   ├── configuration/
+│   ├── logger/
+│   ├── notifications/
+│   ├── database/
+│   ├── builders/
+│   ├── generators/
+│   ├── tasks/
+│   ├── flows/
+│   ├── examples/
+│   ├── sql/
+│   └── demo.py
+├── infrastructure/
+├── config/
+├── slides/
+├── docs/
+├── .env.example
+├── prefect.yaml
+└── pyproject.toml
 ```
 
-::: {.notes}
-Backup slide: the implementation is deliberately row-oriented for readability,
-not a bulk warehouse optimization.
-:::
+# Backup: deterministic retry
 
-## Benchmark method {#benchmark-backup}
+```python code-line-numbers="1-15"
+from prefect import task
 
-- warm-up before measurement
-- `time.perf_counter()`
-- multiple iterations
-- min, max, mean, median
-- identical useful work
-- no universal performance claims
 
-::: {.notes}
-Backup slide: results depend on machine, Prefect version, and server state.
-:::
+attempts = {"count": 0}
+
+
+@task(retries=1, retry_delay_seconds=2)
+def unstable_extract() -> list[int]:
+    attempts["count"] += 1
+
+    if attempts["count"] == 1:
+        raise ConnectionError("Simulated transient failure")
+
+    return [1, 2, 3]
+```
+
+<div class="tiny muted">
+For a real distributed worker, do not rely on process memory to track attempts; use Prefect run context or an external deterministic mechanism.
+</div>

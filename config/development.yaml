@@ -1,0 +1,4 @@
+etl:
+  batch_size: 500
+notifications:
+  enabled: false

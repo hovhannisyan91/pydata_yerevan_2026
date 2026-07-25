@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+.vscode
+__pycache__
+*.pyc
+.env
+.prefect
+.pytest_cache
+.mypy_cache
+.ruff_cache
+benchmarks
+docs
+slides
+orchestration/logs/*
+orchestration/outputs/*

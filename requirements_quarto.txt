@@ -1,0 +1,3 @@
+# Slide-only Python dependencies belong here.
+# The current deck has no executable Python cells, so no packages are required.
+# Quarto 1.10.18 is a standalone CLI installed separately from Python and uv.

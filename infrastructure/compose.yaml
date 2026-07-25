@@ -1,0 +1,85 @@
+name: pydata-yerevan-2026
+
+x-database-environment: &database_environment
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_USER: ${POSTGRES_USER:-pydata}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+  POSTGRES_DB: pydata_warehouse
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pydata}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    ports:
+      - "${POSTGRES_PORT_FORWARD:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d pydata_warehouse"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks: [pydata]
+
+  prefect:
+    build:
+      context: ..
+      dockerfile: orchestration/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - /bin/sh
+      - -c
+      - >-
+        prefect server start --host 0.0.0.0 &
+        until python -c "import urllib.request as u; u.urlopen('http://localhost:4200/api/health')";
+        do sleep 2; done;
+        prefect work-pool create --type process pydata-process-pool || true;
+        prefect deploy --all --no-prompt;
+        prefect worker start --pool pydata-process-pool
+    environment:
+      <<: *database_environment
+      PREFECT_API_DATABASE_CONNECTION_URL: >-
+        postgresql+asyncpg://${POSTGRES_USER:-pydata}:${POSTGRES_PASSWORD}@postgres:5432/prefect_metadata
+      PREFECT_API_URL: http://localhost:4200/api
+      PREFECT_SERVER_API_HOST: 0.0.0.0
+      PREFECT_SERVER_UI_API_URL: http://localhost:4200/api
+      PREFECT_HOME: /app/orchestration/prefect_db
+      TZ: Asia/Yerevan
+      ENABLE_SLACK: ${ENABLE_SLACK:-false}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    ports:
+      - "4200:4200"
+    volumes:
+      - orchestration_logs:/app/orchestration/logs
+      - prefect_state:/app/orchestration/prefect_db
+      - ../input:/app/input
+      - ../output:/app/output
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://localhost:4200/api/health', timeout=2)"
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks: [pydata]
+
+volumes:
+  postgres_data:
+  orchestration_logs:
+  prefect_state:
+
+networks:
+  pydata:
+    name: pydata-yerevan-network

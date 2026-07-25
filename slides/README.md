@@ -3,11 +3,18 @@
 The 20-slide main talk targets 25 minutes; six backup slides follow the
 conclusion. Every slide includes short speaker notes.
 
+Quarto is a standalone CLI and is not part of the main `uv` environment. This
+workspace keeps the local CLI under `.tools/quarto/`.
+
 ```bash
-quarto preview slides/index.qmd
-quarto render slides/index.qmd
+./slides/preview.sh
+.tools/quarto/bin/quarto render slides
 ```
 
-The project configuration writes the rendered site to `docs/`. Add official
-conference, GitHub, LinkedIn, employer, and tool images to `slides/imgs/` when
-they are available; the deck does not assume or fabricate them.
+The project writes the rendered site to `slides/gh-pages/`. Any future Python
+packages needed only by executable slide cells belong in
+`requirements_quarto.txt`.
+
+Pushing slide changes to `main` runs `.github/workflows/quarto-pages.yml`. The
+workflow installs Quarto 1.10.18, renders the deck on GitHub, and publishes only
+the generated site to the separate orphan `gh-pages` branch.
