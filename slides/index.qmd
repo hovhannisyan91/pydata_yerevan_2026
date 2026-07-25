@@ -1,0 +1,439 @@
+---
+title: "Beyond Cron"
+subtitle: "From Python Scripts to Production-Ready Prefect Workflows"
+author: "Karen Hovhannisyan"
+date: "PyData Yerevan 2026"
+---
+
+# Beyond Cron
+
+## From Python Scripts to Production-Ready Prefect Workflows
+
+Karen Hovhannisyan · PyData Yerevan 2026
+
+![](imgs/viva.png){fig-alt="Viva logo" width="180"}
+![](imgs/ardshin.png){fig-alt="Ardshinbank logo" width="110"}
+![](imgs/aua.png){fig-alt="American University of Armenia logo" width="70"}
+
+::: {.notes}
+Welcome everyone. The goal is not to sell a framework; it is to show a practical
+path from a useful script to something we can operate confidently. About 45 seconds.
+:::
+
+## Quick room check
+
+Who…
+
+- schedules Python scripts?
+- uses cron?
+- uses Airflow?
+- uses Prefect?
+- has debugged a failed job with incomplete logs?
+
+::: {.notes}
+Raise hands and keep this energetic. The final question is the shared pain that
+motivates the talk. About 45 seconds.
+:::
+
+## The common journey
+
+<div class="journey">script.py
+   ↓
+cron
+   ↓
+more scripts
+   ↓
+manual retries
+   ↓
+configuration drift
+   ↓
+<span class="accent">operational pain</span></div>
+
+::: {.notes}
+Cron is not bad. The problem is that successful scripts attract responsibilities
+that cron alone does not model. About 60 seconds.
+:::
+
+## “Production-ready” is a behavior
+
+> Reproducible · Observable · Recoverable · Configurable
+>
+> Idempotent · Deployable · Maintainable
+
+::: {.notes}
+These are outcomes. We can add them incrementally without building a large
+enterprise framework. About 60 seconds.
+:::
+
+## Orchestration is more than scheduling
+
+| Scheduling asks | Orchestration also answers |
+|---|---|
+| When should it run? | What state is it in? |
+| How often? | What depends on what? |
+| Which command? | Can it retry safely? |
+|  | With which parameters? |
+|  | How do we rerun and observe it? |
+
+::: {.notes}
+Emphasize state and recovery. A scheduler starts work; an orchestrator helps us
+understand and control its lifecycle. About 75 seconds.
+:::
+
+## Prefect vocabulary
+
+**Code:** flow · task · subflow
+
+**Runtime:** flow run · state · retry
+
+**Deployment:** deployment · work pool · worker
+
+**Operations:** block · automation
+
+::: {.notes}
+A flow is the workflow, a task is a visible unit, and a deployment is the
+server-side recipe. The worker polls a work pool and runs scheduled work.
+About 75 seconds.
+:::
+
+## Step 1 — Plain Python
+
+```python
+def main():
+    rows = extract()
+    clean_rows = transform(rows)
+    return load(clean_rows)
+
+if __name__ == "__main__":
+    main()
+```
+
+<span class="muted">Keep this. It is still the business logic.</span>
+
+::: {.notes}
+We start with code anyone can run and test. Prefect should add operational
+behavior, not replace ordinary Python. About 60 seconds.
+:::
+
+## Step 2 — Add one decorator
+
+```python
+from prefect import flow
+
+@flow(name="sales-etl")
+def main():
+    rows = extract()
+    clean_rows = transform(rows)
+    return load(clean_rows)
+```
+
+Flow runs now have identity, state, timing, and logs.
+
+::: {.notes}
+This is the smallest useful step. Run it locally; Prefect records the run and
+gives it lifecycle state. About 60 seconds.
+:::
+
+## Step 3 — Make dependencies visible
+
+```python
+@task
+def extract(): ...
+
+@task
+def transform(rows): ...
+
+@task
+def load(rows): ...
+
+@flow
+def sales_etl():
+    load(transform(extract()))
+```
+
+::: {.notes}
+Do not turn every helper into a task. Use tasks where independent state,
+retries, caching, concurrency, or observability are valuable. About 75 seconds.
+:::
+
+## Retry the right things
+
+```python
+@task(retries=1, retry_delay_seconds=1)
+def extract_sales(simulate_failure: bool):
+    if simulate_failure and task_run.run_count == 1:
+        raise ConnectionError("deterministic demo failure")
+    return source.read()
+```
+
+**Retry-safe:** reads, upserts, idempotent writes  
+**Dangerous:** blind inserts, external side effects
+
+::: {.notes}
+The demo fails exactly once—not randomly—then succeeds. A retry policy without
+idempotency can turn one failure into duplicate data. About 90 seconds.
+:::
+
+## Logs for two audiences
+
+<div class="topology">Loguru
+├── console
+├── application.log
+└── errors.log
+
+Prefect run logger
+└── Prefect UI</div>
+
+`LOG_LEVEL=DEBUG` locally · `LOG_LEVEL=INFO` in production
+
+::: {.notes}
+Local files help during development and container diagnosis. Prefect logs put
+important events beside run state. Secrets never enter either path. About 60 seconds.
+:::
+
+## Configuration has precedence
+
+<div class="journey">base.yaml
+   ↓
+environment.yaml
+   ↓
+environment variables
+   ↓
+<span class="accent">runtime flow parameters</span></div>
+
+Typed and validated by Pydantic.
+
+::: {.notes}
+YAML stores safe defaults; the environment supplies credentials; runtime
+parameters handle the specific run. Higher layers override lower layers.
+About 75 seconds.
+:::
+
+## Naming is a tiny reliability feature
+
+```python
+name = Naming("Customer Export")
+
+name.flow()          # customer-export
+name.task("extract") # customer_export_extract
+name.output("csv")   # customer_export_20260725_143500.csv
+```
+
+One vocabulary across code, UI, SQL, Docker, and files.
+
+::: {.notes}
+Naming avoids tiny inconsistencies that make systems hard to search. The class
+normalizes user input and rejects unsafe identifiers. About 60 seconds.
+:::
+
+## A small retail star schema
+
+```text
+              dim_date
+                  |
+dim_customer — fact_sales — dim_product
+                  |
+             dim_channel
+```
+
+**Grain:** one product line in one customer order, on one date,
+through one sales channel.
+
+::: {.notes}
+State the grain before discussing columns. Customers demonstrate SCD Type 2;
+facts use a unique order and line key for idempotency. About 90 seconds.
+:::
+
+## Self-hosted execution path
+
+<div class="topology">Developer → Git repository → Deployment
+                              ↓
+                      Prefect API / UI
+                              ↓
+                     Work pool → Worker
+                              ↓
+              PostgreSQL · Logs · Slack</div>
+
+::: {.notes}
+The deployment describes what and where to run. The process worker polls the
+pool, launches the flow, and reports states to the API. About 75 seconds.
+:::
+
+## Four Docker services
+
+| Service | Responsibility |
+|---|---|
+| `postgres` | metadata DB + warehouse DB |
+| `prefect-server` | API and UI |
+| `prefect-worker` | polls the process pool |
+| `demo` | optional direct local run |
+
+Named volumes persist PostgreSQL, logs, and outputs.
+
+::: {.notes}
+One PostgreSQL server is enough for a demo, but metadata and business data stay
+in separate databases. Health checks enforce startup order. About 75 seconds.
+:::
+
+## Prefect and Airflow: different trade-offs
+
+![](imgs/airflow.png){fig-alt="Apache Airflow logo" width="70"}
+
+| | Prefect | Airflow |
+|---|---|---|
+| Authoring feel | Python-first, dynamic | Explicit DAG ecosystem |
+| Local iteration | Lightweight | More platform-shaped |
+| Ecosystem | Growing | Very mature |
+| Scheduling | Deployments/work pools | Scheduler/executors |
+| Best fit | Python teams, flexible runtime | Standardized, large DAG estates |
+
+Neither is universally better.
+
+::: {.notes}
+Keep this balanced. Tool choice depends on existing skills, scale, governance,
+ecosystem integrations, and operating model. About 75 seconds.
+:::
+
+## Benchmark the trade-off honestly
+
+- Plain Python vs Prefect flow → **orchestration has overhead**
+- Manual retry vs Prefect retry → **visibility and state**
+- Sequential vs submitted tasks → **overlap I/O waits**
+
+<span class="muted">Thread concurrency is not guaranteed CPU parallelism.</span>
+
+::: {.notes}
+For tiny functions, Prefect should be slower. We pay for state, logging, and
+control. Concurrency only helps when independent work can overlap. About 60 seconds.
+:::
+
+## Live demo — six moves
+
+1. Open Prefect UI
+2. Trigger `sales-etl/development`
+3. Observe the deterministic retry
+4. Inspect run and file logs
+5. Query PostgreSQL
+6. Check Slack (when configured)
+
+::: {.notes}
+Use the development deployment with 500 rows. Keep a recorded screenshot or
+terminal fallback if venue networking or Docker causes trouble. About 4 minutes.
+:::
+
+## Take this checklist home
+
+:::: {.columns}
+::: {.column width="62%"}
+✓ Configuration outside code  
+✓ Naming conventions  
+✓ Retries only where safe  
+✓ Idempotent loading  
+✓ Logging and validation  
+✓ Deployments and monitoring
+
+**Start with one script. Add the behavior you need.**
+:::
+
+::: {.column width="38%"}
+![](imgs/github.png){fig-alt="GitHub QR code" width="170"}
+![](imgs/qr_linkedin.png){fig-alt="LinkedIn QR code" width="170"}
+
+<span class="muted small">GitHub · LinkedIn</span>
+:::
+::::
+
+::: {.notes}
+Close on incrementalism. Invite questions. The repository is the extended
+example and contains setup instructions. About 60 seconds, total target 25 minutes.
+:::
+
+# Backup {.section}
+
+## Repository map {#repository-map}
+
+```text
+orchestration/  Python package, examples, SQL, tests
+config/         environment-safe YAML
+infrastructure/ Dockerfiles and Compose
+benchmarks/     three focused experiments
+slides/         this Quarto deck
+docs/           rendered GitHub Pages output
+```
+
+::: {.notes}
+Backup slide: use when asked how the example is organized.
+:::
+
+## Full schema {#full-schema}
+
+```text
+warehouse.dim_date       warehouse.dim_customer (SCD2)
+warehouse.dim_product    warehouse.dim_channel
+               \           |           /
+                 warehouse.fact_sales
+
+audit.etl_run
+warehouse.vw_sales_analysis
+warehouse.mv_monthly_sales
+```
+
+::: {.notes}
+Backup slide: mention audit fields and the reporting materialized view.
+:::
+
+## Compose startup {#compose-backup}
+
+```bash
+docker compose -f infrastructure/compose.yaml up --build -d
+docker compose -f infrastructure/compose.yaml ps
+docker compose -f infrastructure/compose.yaml logs -f prefect-worker
+```
+
+::: {.notes}
+Backup slide: the demo profile is intentionally on demand.
+:::
+
+## Deployment configuration {#deployment-backup}
+
+```yaml
+- name: development
+  entrypoint: orchestration/flows/sales_etl.py:sales_etl_flow
+  parameters:
+    environment: development
+    row_limit: 500
+  work_pool:
+    name: pydata-process-pool
+```
+
+::: {.notes}
+Backup slide: `prefect deploy --all` registers both configurations.
+:::
+
+## Customer SCD2 {#scd2-backup}
+
+```text
+find current business key
+  ├─ unchanged → do nothing
+  └─ changed
+       ├─ close current row (valid_to, is_current=false)
+       └─ insert new current version
+```
+
+::: {.notes}
+Backup slide: the implementation is deliberately row-oriented for readability,
+not a bulk warehouse optimization.
+:::
+
+## Benchmark method {#benchmark-backup}
+
+- warm-up before measurement
+- `time.perf_counter()`
+- multiple iterations
+- min, max, mean, median
+- identical useful work
+- no universal performance claims
+
+::: {.notes}
+Backup slide: results depend on machine, Prefect version, and server state.
+:::

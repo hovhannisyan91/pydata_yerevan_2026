@@ -1,0 +1,24 @@
+project:
+  type: default
+  output-dir: ../docs
+  render:
+    - index.qmd
+
+format:
+  revealjs:
+    theme:
+      - default
+
+    slide-number: true
+    controls: true
+    progress: true
+    transition: fade
+    center: false
+    width: 1600
+    height: 900
+    code-copy: true
+    chalkboard: true
+    history: false
+
+execute:
+  enabled: false
